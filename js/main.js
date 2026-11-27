@@ -14,6 +14,7 @@ import { applyStrength, resolveStrength } from "./strength.js";
 import { drawSpectacle, spectacleFraming, spectacleTimeScale, startSpectacle, updateSpectacle, SPECTACLES } from "./spectacle.js";
 import { mountUI } from "./ui.js";
 import { validateCatalog } from "./validate.js";
+import { connectMultiplayer, drawOtherPlayers, updateMultiplayer } from "./multiplayer.js";
 
 const WORLD_W = 2400;
 const WORLD_H = 1600;
@@ -1297,6 +1298,7 @@ function renderScene() {
     drawAura(ctx, monster, time);
   }
   drawBodies();
+  drawOtherPlayers(ctx);
   for (const monster of monsters) {
     drawStrengthOutline(ctx, monster);
   }
@@ -1502,6 +1504,7 @@ function frame(stamp) {
     }
   }
   updateDust(dt);
+  updateMultiplayer(dt, player);
   for (const entry of toasts) {
     entry.life -= dt;
   }
@@ -2008,4 +2011,5 @@ window.addEventListener("beforeunload", () => {
 buildSkillRow();
 buildDebugBar();
 resize();
+connectMultiplayer();
 requestAnimationFrame(frame);
