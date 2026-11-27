@@ -23,6 +23,7 @@ export function applyStrength(base, strengthRoll) {
     multiplier,
     maxHp: Math.round(base.hp * multiplier),
     attackDamage: Math.round(base.attack * multiplier * 10) / 10,
+    defense: Math.round((base.defense || 0) * multiplier * 10) / 10,
     speed: base.speed
   };
 }
