@@ -14,7 +14,7 @@ import { applyStrength, resolveStrength } from "./strength.js";
 import { drawSpectacle, spectacleFraming, spectacleTimeScale, startSpectacle, updateSpectacle, SPECTACLES } from "./spectacle.js";
 import { mountUI } from "./ui.js";
 import { validateCatalog } from "./validate.js";
-import { connectMultiplayer, drawOtherPlayers, updateMultiplayer } from "./multiplayer.js";
+import { connectMultiplayer, drawOtherPlayers, getOtherPlayers, updateMultiplayer } from "./multiplayer.js";
 
 const WORLD_W = 2400;
 const WORLD_H = 1600;
@@ -1139,6 +1139,7 @@ function drawActor(actor) {
     master: { robe: "#2a2118", pants: "#111", hair: "#f4efe4", skin: "#e7c2a8", trim: "#d24b4b", blade: true },
     spirit: { robe: "#d7c6ff", pants: "#8d7cc4", hair: "#f4efe4", skin: "#f7f4ff", blade: true },
     swordsman: { robe: "#f7f3ea", pants: "#243044", hair: "#1c140f", skin: "#f3c7a1", trim: "#1f3d6e", blade: true },
+    ally: { robe: "#3f7a4f", pants: "#1e2a3a", hair: "#1c140f", skin: "#f3c7a1", trim: "#d4a24a", headband: "#f4f4f4", blade: true },
     player: {
       robe: "#244e86",
       pants: "#1e2a3a",
@@ -1266,6 +1267,9 @@ function drawDustAndNumbers() {
 function drawBodies() {
   const bodies = monsters.map((monster) => ({ y: monster.y, kind: "monster", actor: monster }));
   bodies.push({ y: player.y, kind: "player", actor: player });
+  for (const other of getOtherPlayers()) {
+    bodies.push({ y: other.y, kind: "ally", actor: other });
+  }
   bodies.sort((a, b) => a.y - b.y);
   const hidePlayer = player.iframe > 0 && Math.sin(time * 36) > 0;
   for (const body of bodies) {

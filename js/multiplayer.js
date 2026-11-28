@@ -55,17 +55,17 @@ export function updateMultiplayer(dt, player) {
   }
 }
 
+export function getOtherPlayers() {
+  return [...others.values()];
+}
+
 export function drawOtherPlayers(ctx) {
   for (const o of others.values()) {
     ctx.save();
-    ctx.fillStyle = "#3a6ea5";
-    ctx.beginPath();
-    ctx.arc(o.x, o.y, 18, 0, Math.PI * 2);
-    ctx.fill();
     ctx.fillStyle = "#1c140f";
-    ctx.font = "12px sans-serif";
+    ctx.font = "bold 12px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`P${o.id}`, o.x, o.y - 26);
+    ctx.fillText(`P${o.id}`, o.x, o.y - 52);
     ctx.restore();
   }
 }
