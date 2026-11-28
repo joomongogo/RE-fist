@@ -2012,6 +2012,11 @@ window.addEventListener("beforeunload", () => {
   }
 });
 
+const savedSlots = listSlots().filter((slot) => !slot.empty).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+const autoSlot = savedSlots[0];
+if (!autoSlot || !loadGame(autoSlot.slot).ok) {
+  newGame(autoSlot ? autoSlot.slot : 1);
+}
 buildSkillRow();
 buildDebugBar();
 resize();

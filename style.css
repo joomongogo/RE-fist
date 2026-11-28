@@ -330,3 +330,17 @@ input.is-focus {
     width: auto;
   }
 }
+
+body.touch { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+body.touch #hint { display: none; }
+body.touch #debug-bar { display: none !important; }
+#touch-controls { position: fixed; inset: auto 0 0 0; height: 0; z-index: 50; pointer-events: none; }
+#joy-base { position: fixed; left: calc(16px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 130px; height: 130px; border-radius: 50%; background: rgba(28, 20, 15, 0.18); border: 3px solid rgba(28, 20, 15, 0.45); pointer-events: auto; touch-action: none; box-sizing: border-box; }
+#joy-knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(244, 239, 228, 0.9); border: 3px solid #1c140f; box-sizing: border-box; }
+#touch-buttons { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; gap: 8px; pointer-events: auto; }
+#touch-buttons .touch-btn { width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; box-sizing: border-box; border-radius: 50%; border: 3px solid #1c140f; background: rgba(244, 239, 228, 0.88); box-shadow: none; font-weight: bold; font-size: 14px; color: #1c140f; touch-action: none; }
+#touch-buttons .touch-btn.big { grid-column: span 2; grid-row: span 2; font-size: 20px; background: rgba(210, 75, 75, 0.85); color: #fff; }
+#touch-buttons .touch-btn.skill { background: rgba(215, 198, 255, 0.88); }
+#touch-buttons .touch-btn.small { font-size: 12px; }
+#touch-buttons .touch-btn.down { transform: scale(0.92); filter: brightness(0.85); }
+@media (max-width: 400px) { #touch-buttons { grid-template-columns: repeat(3, 48px); grid-auto-rows: 48px; gap: 6px; } #joy-base { width: 110px; height: 110px; } }

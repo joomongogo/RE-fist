@@ -18,7 +18,7 @@ export function mountUI(api) {
   flag.textContent = "저장";
   document.body.append(flag);
 
-  let openScreen = "title";
+  let openScreen = "play";
   let slotMode = "load";
   let focusables = [];
   let focusIndex = 0;
