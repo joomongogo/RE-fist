@@ -1233,15 +1233,13 @@ function drawBars() {
     ctx.textAlign = "center";
     ctx.fillStyle = "#fff8ec";
     ctx.fillText(`${Math.ceil(monster.hp)}/${monster.maxHp}`, monster.x, y + 8);
-    if (DEBUG_MODE) {
-      const label = strengthLabel(monster);
-      ctx.font = "700 13px sans-serif";
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#f6efe2";
-      ctx.strokeText(label, monster.x, y - 6);
-      ctx.fillStyle = INK;
-      ctx.fillText(label, monster.x, y - 6);
-    }
+    const label = strengthLabel(monster);
+    ctx.font = "700 13px sans-serif";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#f6efe2";
+    ctx.strokeText(label, monster.x, y - 6);
+    ctx.fillStyle = INK;
+    ctx.fillText(label, monster.x, y - 6);
   }
 }
 
@@ -1917,7 +1915,9 @@ function travel(regionId) {
   queueSave();
 }
 
-window.spawnMonster = spawnMonster;
+if (DEBUG_MODE) {
+  window.spawnMonster = spawnMonster;
+}
 loadBindings();
 const catalogErrors = validateCatalog();
 if (catalogErrors.length) {
@@ -1986,25 +1986,27 @@ function setBindingSafe(action, code) {
   return result;
 }
 
-window.__game = {
-  spawnMonster,
-  monsters: () => monsters,
-  player: () => player,
-  inventory,
-  progress,
-  validate: validateCatalog,
-  addItem: (itemId, amount) => {
-    addItem(inventory, itemId, amount);
-    noteFound(progress, itemId);
-    uiDirty = true;
-  },
-  learnSkill: (skillId) => learnSkill(inventory, skillId),
-  lastRolls: () => lastRolls,
-  kill(monster) {
-    defeatMonster(monster);
-    monsters = monsters.filter((entry) => !entry.dead);
-  }
-};
+if (DEBUG_MODE) {
+  window.__game = {
+    spawnMonster,
+    monsters: () => monsters,
+    player: () => player,
+    inventory,
+    progress,
+    validate: validateCatalog,
+    addItem: (itemId, amount) => {
+      addItem(inventory, itemId, amount);
+      noteFound(progress, itemId);
+      uiDirty = true;
+    },
+    learnSkill: (skillId) => learnSkill(inventory, skillId),
+    lastRolls: () => lastRolls,
+    kill(monster) {
+      defeatMonster(monster);
+      monsters = monsters.filter((entry) => !entry.dead);
+    }
+  };
+}
 
 window.addEventListener("beforeunload", () => {
   if (mode === "play") {

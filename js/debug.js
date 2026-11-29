@@ -1,6 +1,15 @@
 import { ITEMS, SKILLS } from "./data.js";
 
-export const DEBUG_MODE = true;
+const DEV_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+function detectDebugMode() {
+  if (typeof location === "undefined" || !DEV_HOSTS.has(location.hostname)) {
+    return false;
+  }
+  return new URLSearchParams(location.search).get("debug") !== "0";
+}
+
+export const DEBUG_MODE = detectDebugMode();
 
 export function strengthLabel(monster) {
   return `${monster.name} [${monster.strengthRoll}]`;
